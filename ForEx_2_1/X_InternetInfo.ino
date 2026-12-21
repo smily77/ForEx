@@ -4,6 +4,10 @@
 // zusammengeführt werden und X_ vor x_subroutines kommt.
 String sendAT(const String& cmd, int timeout);
 String sendATwait(const String& cmd, const String& waitFor, int timeout);
+time_t readHttpDateUtc(unsigned long tResponse);
+void   applyUtcTime(time_t utc, const __FlashStringHelper* quelle);
+void   setModuleClock(time_t utc);
+extern time_t lastHttpTimeSync;
 
 // Verwendet den eingebauten HTTP-Stack des Moduls (AT+HTTPINIT / HTTPACTION).
 // Die AT-Befehlssyntax folgt dem 3GPP-Standard / SIMCom-kompatiblem Befehlssatz.
@@ -133,6 +137,7 @@ bool catchCurrencies() {
   // GET-Request senden und +HTTPACTION-URC in statischen char-Puffer einlesen.
   // Kein String, kein realloc() – kein Heap-Stress in der kritischen Wartephase.
   int httpLen = 0;
+  unsigned long tResponse = 0;   // millis() beim Eintreffen der HTTP-Antwort
   {
     static char urcBuf[128];
     int urcLen = 0;
@@ -178,6 +183,8 @@ bool catchCurrencies() {
       sendAT("AT+HTTPTERM", 1000);
       return false;
     }
+
+    tResponse = millis();
 
     // Länge aus ",200,<len>" extrahieren
     char* lenPtr = strstr(urcBuf, ",200,");
@@ -236,6 +243,18 @@ bool catchCurrencies() {
     }
     if (DEBUG) { Serial.println(F("HTTP Body:")); Serial.println(body); }
     Serial.print(F("Body: ")); Serial.print(bodyLen); Serial.println(F(" Bytes"));
+  }
+
+  // Uhr nach dem Date-Header der Server-Antwort stellen. Die Header liegen
+  // bereits im Modul – AT+HTTPHEAD liest sie nur lokal aus, kostet also
+  // kein zusätzliches Datenvolumen. Muss vor AT+HTTPTERM geschehen.
+  {
+    time_t httpUtc = readHttpDateUtc(tResponse);
+    if (httpUtc != 0) {
+      applyUtcTime(httpUtc, F("HTTP-Date"));
+      setModuleClock(httpUtc);
+      lastHttpTimeSync = httpUtc;
+    }
   }
 
   // HTTP-Stack beenden

@@ -304,17 +304,164 @@ bool initLTE() {
 }
 
 // ============================================================
-// ZEIT VOM GSM-NETZ (NITZ) LESEN
-// Kostet kein Datenvolumen! Teil der GSM-Signalisierung.
+// UHRZEIT-VERWALTUNG
+//
+// Die Systemuhr (TimeLib, läuft auf dem Quarz des ESP8266) zeigt Zürcher
+// Lokalzeit. zrhOffsetApplied merkt sich, welcher Offset darin steckt,
+// damit jederzeit auf UTC zurückgerechnet werden kann.
+//
+// Zeitquellen, nach Güte:
+//   1. HTTP-"Date:"-Header des täglichen Kursabrufs (Serverzeit, ±1 s).
+//      Kostet kein zusätzliches Datenvolumen – der Header kommt ohnehin
+//      mit und wird nur lokal mit AT+HTTPHEAD aus dem Modul gelesen.
+//   2. Uhr des LTE-Moduls (AT+CCLK?). ACHTUNG: Das ist KEINE frische
+//      Netzzeit. NITZ stellt diese Uhr nur bei der Netzanmeldung, danach
+//      läuft sie frei und driftet. Früher wurde die ESP-Uhr alle 6 h auf
+//      diese Moduluhr gesetzt – dadurch ging das Gerät mit der Zeit nach.
+//      Sie dient jetzt nur noch beim Start und als Notnagel.
+// ============================================================
+int    zrhOffsetApplied = 0;   // in der Systemzeit enthaltener ZRH-Offset [s]
+time_t lastHttpTimeSync = 0;   // UTC der letzten HTTP-Date-Synchronisation (0 = nie)
+
+#define HTTP_SYNC_MAX_AGE  (26UL * 3600UL)   // so lange gilt die ESP-Uhr als gut
+
+time_t nowUtc() {
+  return now() - zrhOffsetApplied;
+}
+
+// Systemuhr auf eine UTC-Zeit stellen und die Korrektur protokollieren.
+void applyUtcTime(time_t utc, const __FlashStringHelper* quelle) {
+  int    off      = getTimezoneOffset(0, utc);
+  time_t newLocal = utc + off;
+  bool   hadTime  = (year() >= 2020);       // vorher schon eine echte Zeit?
+  long   delta    = hadTime ? (long)(newLocal - now()) : 0;
+
+  setTime(newLocal);
+  zrhOffsetApplied = off;
+
+  Serial.print(F("[OK] Zeit gestellt ("));
+  Serial.print(quelle);
+  Serial.printf("): %02d:%02d:%02d  %02d.%02d.%04d  UTC%+d",
+                hour(), minute(), second(), day(), month(), year(), off / 3600);
+  if (hadTime) Serial.printf("  Korrektur %+ld s", delta);
+  Serial.println();
+}
+
+// Zeitpflege, aufgerufen alle 6 Stunden aus loop().
+void resyncClock() {
+  time_t esp = nowUtc();
+  time_t mod = getGsmUtc();
+
+  // Abweichung der Moduluhr immer protokollieren – zeigt im Log, wie
+  // stark sie gegenüber der (per HTTP gestellten) ESP-Uhr driftet.
+  if (mod != 0) {
+    Serial.printf("[INFO] Moduluhr weicht um %+ld s von der ESP-Uhr ab\n",
+                  (long)(mod - esp));
+  } else {
+    Serial.println(F("[WARN] Moduluhr nicht lesbar"));
+  }
+
+  if (lastHttpTimeSync != 0 && (unsigned long)(esp - lastHttpTimeSync) < HTTP_SYNC_MAX_AGE) {
+    // ESP-Uhr wurde vor kurzem per HTTP gestellt – sie ist genauer als
+    // die Moduluhr. Nichts tun.
+    return;
+  }
+  // Keine aktuelle HTTP-Zeit (z.B. Kursabruf gescheitert): Moduluhr ist
+  // dann immer noch besser als nichts.
+  if (mod != 0) applyUtcTime(mod, F("Moduluhr"));
+}
+
+// Sommer-/Winterzeitwechsel: jede Minute prüfen, ob sich der ZRH-Offset
+// geändert hat, und die Systemzeit entsprechend verschieben.
+void checkDstChange() {
+  time_t utc = nowUtc();
+  if (getTimezoneOffset(0, utc) != zrhOffsetApplied) {
+    applyUtcTime(utc, F("Sommer-/Winterzeit"));
+  }
+}
+
+// HTTP-Date "Mon, 21 Dec 2026 14:31:50 GMT" → UTC; 0 bei Fehler.
+static time_t parseHttpDate(const char* s) {
+  const char* comma = strchr(s, ',');
+  if (comma) s = comma + 1;
+  int d, y, hh, mi, ss;
+  char mon[4] = {0};
+  if (sscanf(s, " %d %3s %d %d:%d:%d", &d, mon, &y, &hh, &mi, &ss) != 6) return 0;
+  static const char months[] = "JanFebMarAprMayJunJulAugSepOctNovDec";
+  const char* m = strstr(months, mon);
+  if (!m || y < 2020 || y > 2099) return 0;
+  tmElements_t tm;
+  tm.Year   = y - 1970;
+  tm.Month  = (m - months) / 3 + 1;
+  tm.Day    = d;
+  tm.Hour   = hh;
+  tm.Minute = mi;
+  tm.Second = ss;
+  return makeTime(tm);
+}
+
+// Nach erfolgreichem AT+HTTPACTION die Antwort-Header aus dem Modul lesen
+// (lokal, kein Datenverkehr) und die "Date:"-Zeile auswerten.
+// tResponse = millis() beim Eintreffen der HTTP-Antwort; die seither
+// vergangene Zeit wird aufgeschlagen. Rückgabe: UTC oder 0.
+time_t readHttpDateUtc(unsigned long tResponse) {
+  char line[96];
+  int  lineLen = 0;
+  time_t utc = 0;
+
+  delay(30);
+  while (lteSerial.available()) lteSerial.read();
+  lteSerial.println(F("AT+HTTPHEAD"));
+
+  unsigned long t0 = millis(), tLast = millis();
+  bool done = false;
+  while (!done && millis() - t0 < 5000) {
+    while (lteSerial.available()) {
+      char c = (char)lteSerial.read();
+      tLast = millis();
+      if (c == '\r') continue;
+      if (c != '\n') {
+        if (lineLen < (int)sizeof(line) - 1) line[lineLen++] = c;
+        continue;
+      }
+      line[lineLen] = '\0';
+      if (strncasecmp(line, "Date:", 5) == 0) utc = parseHttpDate(line + 5);
+      if (strcmp(line, "OK") == 0 || strstr(line, "ERROR")) done = true;
+      lineLen = 0;
+    }
+    if (millis() - tLast > 1500) break;
+    ESP.wdtFeed();
+    delay(1);
+  }
+
+  if (utc == 0) {
+    Serial.println(F("[WARN] Kein Date-Header von AT+HTTPHEAD"));
+    return 0;
+  }
+  return utc + (millis() - tResponse + 500) / 1000;
+}
+
+// Moduluhr auf UTC stellen, damit auch ein späterer AT+CCLK? (z.B. nach
+// einem ESP-Neustart ohne Modul-Neustart) eine gute Zeit liefert.
+void setModuleClock(time_t utc) {
+  char cmd[40];
+  snprintf(cmd, sizeof(cmd), "AT+CCLK=\"%02d/%02d/%02d,%02d:%02d:%02d+00\"",
+           year(utc) % 100, month(utc), day(utc), hour(utc), minute(utc), second(utc));
+  String r = sendAT(cmd, 2000);
+  if (r.indexOf("OK") == -1) Serial.println(F("[WARN] AT+CCLK= nicht OK"));
+}
+
+// ============================================================
+// ZEIT DES LTE-MODULS LESEN (AT+CCLK?)
+// Kostet kein Datenvolumen.
 //
 // AT+CCLK? Antwort-Format (3GPP TS 27.007):
 //   +CCLK: "YY/MM/DD,HH:MM:SS±ZZ"
 //   ZZ = Zeitzone in Viertelstunden (z.B. +04 = UTC+1:00)
 //
-// Rückgabe: Lokalzeit Zürich (timezone[0]) als time_t
-//           0 bei Fehler
+// Rückgabe: UTC als time_t, 0 bei Fehler
 // ============================================================
-time_t getGsmTime() {
+time_t getGsmUtc() {
   delay(500);   // kurze Pause nach Netzregistrierung
 
   String resp = sendAT("AT+CCLK?", 3000);
@@ -356,13 +503,17 @@ time_t getGsmTime() {
   }
 
   int yyyy = 2000 + yy;
+  // Modul ohne Netzzeit meldet seinen Werkszustand (z.B. 1980 oder 2000)
+  if (yyyy < 2020) {
+    Serial.printf("[WARN] Moduluhr ungestellt (%04d)\n", yyyy);
+    return 0;
+  }
 
   if (DEBUG) {
     Serial.printf("GSM Zeit: %04d-%02d-%02d %02d:%02d:%02d  TZ: %+.2f h\n",
                   yyyy, mo, dd, hh, mi, ss, tzOffsetSec / 3600.0);
   }
 
-  // Zeit-Struktur aufbauen (Lokalzeit des Operators)
   tmElements_t tm;
   tm.Year   = yyyy - 1970;
   tm.Month  = mo;
@@ -371,20 +522,8 @@ time_t getGsmTime() {
   tm.Minute = mi;
   tm.Second = ss;
 
-  // Operator-Lokalzeit → UTC → Zürich-Lokalzeit
-  time_t gsmLocalTime = makeTime(tm);
-  time_t utcTime      = gsmLocalTime - tzOffsetSec;
-
-  // ZRH-Offset aus Datenbank (inkl. DST-Berechnung)
-  int zrhOffset    = getTimezoneOffset(0, utcTime);
-  time_t zrhTime   = utcTime + zrhOffset;
-
-  if (DEBUG) {
-    Serial.printf("UTC: %lu  ZRH-Offset: %+d s  ZRH-Zeit: %lu\n",
-                  (unsigned long)utcTime, zrhOffset, (unsigned long)zrhTime);
-  }
-
-  return zrhTime;
+  // Operator-Lokalzeit → UTC
+  return makeTime(tm) - tzOffsetSec;
 }
 
 // ============================================================

@@ -20,6 +20,13 @@
 #include "AirportDatabase.h"
 #include "Credentials.h"      // SIM-PIN (nicht auf GitHub)
 
+// Zeitfunktionen (x_subroutines.ino) – Prototypen von Hand, weil der
+// Arduino-Präprozessor sie wegen __FlashStringHelper nicht selbst anlegt.
+time_t getGsmUtc();
+void   applyUtcTime(time_t utc, const __FlashStringHelper* quelle);
+void   resyncClock();
+void   checkDstChange();
+
 // DEBUG       = ausführliches AT-Protokoll (jedes Kommando + jede Antwort)
 // TIMINGDEBUG = true: Kursabruf alle 30 Min (Test); false: täglich 17:00
 //
@@ -233,10 +240,12 @@ void setup() {
   tft.println("Zeitzonen laden...");
   initializeTimezones();
 
-  // Zeit vom GSM-Netz (NITZ) holen – kostet kein Datenvolumen
+  // Startzeit aus der Moduluhr (beim Kaltstart frisch per NITZ gestellt).
+  // Kostet kein Datenvolumen. Der anschliessende Kursabruf stellt die Uhr
+  // dann genau nach dem HTTP-Date-Header des Servers.
   clearTFTScreen();
   tft.println("Zeit vom GSM-Netz...");
-  currentTime = getGsmTime();
+  currentTime = getGsmUtc();
   if (currentTime == 0) {
     tft.setTextColor(ST7735_YELLOW);
     tft.println("Warnung: Zeitabfrage");
@@ -244,12 +253,10 @@ void setup() {
     tft.println("Warte 10s, retry...");
     tft.setTextColor(ST7735_WHITE);
     delay(10000);
-    currentTime = getGsmTime();
+    currentTime = getGsmUtc();
   }
   if (currentTime != 0) {
-    setTime(currentTime);
-    Serial.printf("[OK] Zeit gesetzt: %02d:%02d:%02d  %02d.%02d.%04d\n",
-                  hour(), minute(), second(), day(), month(), year());
+    applyUtcTime(currentTime, F("Moduluhr"));
   } else {
     tft.setTextColor(ST7735_RED);
     tft.println("FEHLER: Kein Zeit!");
@@ -301,15 +308,13 @@ void loop() {
     Serial.printf("[%02d:%02d] Heap %u  A0 %d\n",
                   hour(), minute(), ESP.getFreeHeap(), analogRead(A0));
 
-    // Zeit-Resync alle 6 Stunden (kostet kein Datenvolumen)
+    // Sommer-/Winterzeit nachführen
+    checkDstChange();
+
+    // Zeitpflege alle 6 Stunden (kostet kein Datenvolumen). Die eigentliche
+    // Synchronisation geschieht beim Kursabruf über den HTTP-Date-Header.
     if (minuteLast == 0 && (hour() % 6) == 0) {
-      time_t newTime = getGsmTime();
-      if (newTime != 0) {
-        setTime(newTime);
-        Serial.println(F("[OK] Zeit re-sync"));
-      } else {
-        Serial.println(F("[WARN] Zeit re-sync fehlgeschlagen"));
-      }
+      resyncClock();
     }
 
     // Nachholversuch, falls beim Start kein Kurs geladen werden konnte.
@@ -333,7 +338,12 @@ void loop() {
     if (minuteLast % TIMINGDEBUG_INTERVAL_MIN == 0) {
       if (DEBUG) Serial.println(F("TIMINGDEBUG – Aktualisierung..."));
 #else
-    if ((hour() == 17) && (minuteLast == 0)) {
+    // lastFxDay: der Kursabruf stellt die Uhr. Lief sie vor, springt sie
+    // dabei unter Umständen auf 16:59 zurück – ohne diese Sperre käme es
+    // dann um 17:00 zu einem zweiten Abruf.
+    static int lastFxDay = -1;
+    if ((hour() == 17) && (minuteLast == 0) && day() != lastFxDay) {
+      lastFxDay = day();
       if (DEBUG) Serial.println(F("17:00 – Tägliche Aktualisierung..."));
 #endif
       // Ticker anhalten: der Kursabruf kann inkl. Retry deutlich länger
@@ -404,7 +414,7 @@ void loop() {
   // SoftwareSerial stehen, der Puffer lief voll und der RX-Interrupt blieb
   // dauerhaft aktiv – wenige Sekunden nach jedem Kursabruf folgte ein
   // "rst cause:4 / wdt reset". Hier ist der Aufruf gefahrlos, weil
-  // catchCurrencies() und getGsmTime() synchron aus dieser Schleife heraus
+  // catchCurrencies() und getGsmUtc() synchron aus dieser Schleife heraus
   // laufen und daher nie gleichzeitig auf dem Port lesen.
   while (lteSerial.available()) lteSerial.read();
 
