@@ -3,6 +3,9 @@
 Hardware-Version: **ForEx_1_1** mit BK-7670 LTE-Modul (AND Global) anstelle des BMP180.
 GPIO 4 und GPIO 5 sind nun für die UART-Verbindung zum LTE-Modul belegt.
 
+**Vollständiger Schaltplan:** [Cirquit/Forex_2_cirquit.pdf](../Cirquit/Forex_2_cirquit.pdf)
+([SVG](../Cirquit/Forex_2_cirquit.svg), erzeugt mit `tools/schematic/gen_schematic.py`).
+
 ---
 
 ## 1. Übersichtsplan (alle Baugruppen)

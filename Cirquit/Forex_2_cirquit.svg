@@ -1,0 +1,290 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1300' height='1030' viewBox='0 0 1300 1030'>
+<defs><marker id='arr' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#111'/></marker></defs>
+<rect width='1300' height='1030' fill='#fff'/>
+<path d='M110,155 L360,155' fill='none' stroke='#e07b00' stroke-width='2' stroke-linejoin='round'/>
+<path d='M510,155 L580,155' fill='none' stroke='#e07b00' stroke-width='2' stroke-linejoin='round'/>
+<path d='M220,155 L220,135' fill='none' stroke='#e07b00' stroke-width='2' stroke-linejoin='round'/>
+<path d='M110,185 L170,185 L170,195' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M435,188 L435,205' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M260,320 L290,320' fill='none' stroke='#e07b00' stroke-width='2' stroke-linejoin='round'/>
+<path d='M260,350 L310,350 L310,356' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M260,390 L420,390 L420,628 L454,628 A6,6 0 0 1 466,628 L520,628' fill='none' stroke='#1a9a3a' stroke-width='2' stroke-linejoin='round'/>
+<path d='M260,420 L400,420 L400,660 L454,660 A6,6 0 0 1 466,660 L520,660' fill='none' stroke='#1a9a3a' stroke-width='2' stroke-linejoin='round'/>
+<path d='M520,500 L495,500' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M740,500 L765,500' fill='none' stroke='#d62728' stroke-width='2' stroke-linejoin='round'/>
+<path d='M740,660 L770,660' fill='none' stroke='#d62728' stroke-width='2' stroke-linejoin='round'/>
+<path d='M1060,375 L1042,375' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M1060,405 L1042,405' fill='none' stroke='#d62728' stroke-width='2' stroke-linejoin='round'/>
+<path d='M1060,825 L1042,825' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M740,532 L874,532 A6,6 0 0 1 886,532 L900,532 L900,585 L934,585 A6,6 0 0 1 946,585 L1060,585' fill='none' stroke='#1f5fbf' stroke-width='2' stroke-linejoin='round'/>
+<path d='M740,564 L880,564 L880,525 L934,525 A6,6 0 0 1 946,525 L954,525 A6,6 0 0 1 966,525 L1060,525' fill='none' stroke='#1f5fbf' stroke-width='2' stroke-linejoin='round'/>
+<path d='M740,596 L920,596 L920,615 L934,615 A6,6 0 0 1 946,615 L1060,615' fill='none' stroke='#1f5fbf' stroke-width='2' stroke-linejoin='round'/>
+<path d='M520,564 L450,564 L450,400 L960,400 L960,555 L1060,555' fill='none' stroke='#1f5fbf' stroke-width='2' stroke-linejoin='round'/>
+<path d='M520,532 L470,532 L470,420 L940,420 L940,645 L1060,645' fill='none' stroke='#1f5fbf' stroke-width='2' stroke-linejoin='round'/>
+<path d='M940,645 L940,702' fill='none' stroke='#1f5fbf' stroke-width='2' stroke-linejoin='round'/>
+<path d='M940,746 L940,760' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M740,692 L820,692 L838,692' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M882,692 L900,692' fill='none' stroke='#d62728' stroke-width='2' stroke-linejoin='round'/>
+<path d='M820,692 L820,714' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M820,758 L820,772' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M520,596 L460,596 L460,880 L540,880 L568,880' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M540,880 L540,852' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M540,808 L540,798' fill='none' stroke='#d62728' stroke-width='2' stroke-linejoin='round'/>
+<path d='M612,880 L648,880' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M682,846 L682,830' fill='none' stroke='#d62728' stroke-width='2' stroke-linejoin='round'/>
+<path d='M682,914 L682,960 L764,960 A6,6 0 0 1 776,960 L1000,960 L1000,795 L1060,795' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M140,716 L230,716' fill='none' stroke='#d62728' stroke-width='2' stroke-linejoin='round'/>
+<path d='M140,748 L360,748 L360,692 L454,692 A6,6 0 0 1 466,692 L520,692' fill='none' stroke='#555' stroke-width='2' stroke-linejoin='round'/>
+<path d='M140,780 L380,780 L380,724 L454,724 A6,6 0 0 1 466,724 L520,724' fill='none' stroke='#555' stroke-width='2' stroke-linejoin='round'/>
+<path d='M140,812 L200,812' fill='none' stroke='#111' stroke-width='2' stroke-linejoin='round'/>
+<path d='M140,844 L460,844' fill='none' stroke='#555' stroke-width='2' stroke-linejoin='round'/>
+<path d='M140,876 L300,876 L300,1000 L770,1000 L770,724 L740,724' fill='none' stroke='#555' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='220' cy='155' r='4' fill='#111'/>
+<circle cx='940' cy='645' r='4' fill='#111'/>
+<circle cx='820' cy='692' r='4' fill='#111'/>
+<circle cx='460' cy='844' r='4' fill='#111'/>
+<circle cx='540' cy='880' r='4' fill='#111'/>
+<text x='40' y='40' font-family='Arial, Helvetica, sans-serif' font-size='22' text-anchor='start' font-weight='bold' fill='#111'>ForEx 2.x – Schaltplan</text>
+<text x='40' y='62' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#444'>ESP8266 (ESP-12) · ST7735-TFT · BK-7670-LTE-Modul (SIMCom A7670E) · Versorgung 5 V</text>
+<text x='40' y='112' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='bold' fill='#111'>Stromversorgung</text>
+<text x='75.0' y='130' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='middle' font-weight='bold' fill='#111'></text>
+<rect x='40' y='140' width='70' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='48' y='160.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>+5V</text>
+<rect x='40' y='170' width='70' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='48' y='190.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>GND</text>
+<text x='40' y='225' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#444'>USB / Netzteil 5 V</text>
+<rect x='360' y='128' width='150' height='60' rx='4' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='435' y='152' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='middle' font-weight='bold' fill='#111'>DC/DC</text>
+<text x='435' y='172' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>5 V → 3,3 V</text>
+<line x1='580' y1='155' x2='580' y2='141' stroke='#d62728' stroke-width='2'/>
+<line x1='570' y1='141' x2='590' y2='141' stroke='#d62728' stroke-width='2.4'/>
+<text x='580' y='135' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='bold' fill='#d62728'>+3,3V</text>
+<line x1='220' y1='135' x2='220' y2='121' stroke='#e07b00' stroke-width='2'/>
+<line x1='210' y1='121' x2='230' y2='121' stroke='#e07b00' stroke-width='2.4'/>
+<text x='220' y='115' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='bold' fill='#e07b00'>+5V</text>
+<line x1='170' y1='195' x2='170' y2='205' stroke='#111' stroke-width='1.6'/>
+<line x1='159' y1='205' x2='181' y2='205' stroke='#111' stroke-width='2'/>
+<line x1='163' y1='209' x2='177' y2='209' stroke='#111' stroke-width='2'/>
+<line x1='167' y1='213' x2='173' y2='213' stroke='#111' stroke-width='2'/>
+<line x1='435' y1='205' x2='435' y2='215' stroke='#111' stroke-width='1.6'/>
+<line x1='424' y1='215' x2='446' y2='215' stroke='#111' stroke-width='2'/>
+<line x1='428' y1='219' x2='442' y2='219' stroke='#111' stroke-width='2'/>
+<line x1='432' y1='223' x2='438' y2='223' stroke='#111' stroke-width='2'/>
+<rect x='40' y='300' width='220' height='150' rx='4' fill='#f3faf4' stroke='#111' stroke-width='1.6'/>
+<text x='118' y='328' font-family='Arial, Helvetica, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#111'>BK-7670</text>
+<text x='118' y='347' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>LTE-Modul</text>
+<text x='118' y='364' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#444'>(SIMCom A7670E)</text>
+<text x='252' y='325' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='end' font-weight='normal' fill='#111'>VIN</text>
+<text x='252' y='355' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='end' font-weight='normal' fill='#111'>GND</text>
+<text x='252' y='395' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='end' font-weight='normal' fill='#111'>RXD</text>
+<text x='252' y='425' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='end' font-weight='normal' fill='#111'>TXD</text>
+<text x='52' y='440' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#444'>SIM + Antenne</text>
+<line x1='290' y1='320' x2='290' y2='306' stroke='#e07b00' stroke-width='2'/>
+<line x1='280' y1='306' x2='300' y2='306' stroke='#e07b00' stroke-width='2.4'/>
+<text x='290' y='300' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='bold' fill='#e07b00'>+5V</text>
+<line x1='310' y1='356' x2='310' y2='366' stroke='#111' stroke-width='1.6'/>
+<line x1='299' y1='366' x2='321' y2='366' stroke='#111' stroke-width='2'/>
+<line x1='303' y1='370' x2='317' y2='370' stroke='#111' stroke-width='2'/>
+<line x1='307' y1='374' x2='313' y2='374' stroke='#111' stroke-width='2'/>
+<rect x='540' y='480' width='180' height='280' rx='4' fill='#fafafa' stroke='#111' stroke-width='1.6'/>
+<text x='630' y='590' font-family='Arial, Helvetica, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#111'>ESP8266</text>
+<text x='630' y='610' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>ESP-12</text>
+<text x='630' y='628' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#444'>(Draufsicht)</text>
+<line x1='520' y1='500' x2='540' y2='500' stroke='#111' stroke-width='1.6'/>
+<line x1='720' y1='500' x2='740' y2='500' stroke='#111' stroke-width='1.6'/>
+<text x='546' y='504' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>GND</text>
+<text x='714' y='504' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#111'>VCC</text>
+<line x1='520' y1='532' x2='540' y2='532' stroke='#111' stroke-width='1.6'/>
+<line x1='720' y1='532' x2='740' y2='532' stroke='#111' stroke-width='1.6'/>
+<text x='546' y='536' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>GPIO15</text>
+<text x='714' y='536' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#111'>GPIO13</text>
+<line x1='520' y1='564' x2='540' y2='564' stroke='#111' stroke-width='1.6'/>
+<line x1='720' y1='564' x2='740' y2='564' stroke='#111' stroke-width='1.6'/>
+<text x='546' y='568' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>GPIO2</text>
+<text x='714' y='568' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#111'>GPIO12</text>
+<line x1='520' y1='596' x2='540' y2='596' stroke='#111' stroke-width='1.6'/>
+<line x1='720' y1='596' x2='740' y2='596' stroke='#111' stroke-width='1.6'/>
+<text x='546' y='600' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>GPIO0</text>
+<text x='714' y='600' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#111'>GPIO14</text>
+<line x1='520' y1='628' x2='540' y2='628' stroke='#111' stroke-width='1.6'/>
+<line x1='720' y1='628' x2='740' y2='628' stroke='#111' stroke-width='1.6'/>
+<text x='546' y='632' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>GPIO5</text>
+<text x='714' y='632' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#111'>GPIO16</text>
+<line x1='520' y1='660' x2='540' y2='660' stroke='#111' stroke-width='1.6'/>
+<line x1='720' y1='660' x2='740' y2='660' stroke='#111' stroke-width='1.6'/>
+<text x='546' y='664' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>GPIO4</text>
+<text x='714' y='664' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#111'>CH_PD</text>
+<line x1='520' y1='692' x2='540' y2='692' stroke='#111' stroke-width='1.6'/>
+<line x1='720' y1='692' x2='740' y2='692' stroke='#111' stroke-width='1.6'/>
+<text x='546' y='696' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>RXD</text>
+<text x='714' y='696' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#111'>ADC</text>
+<line x1='520' y1='724' x2='540' y2='724' stroke='#111' stroke-width='1.6'/>
+<line x1='720' y1='724' x2='740' y2='724' stroke='#111' stroke-width='1.6'/>
+<text x='546' y='728' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>TXD</text>
+<text x='714' y='728' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='end' font-weight='normal' fill='#111'>REST</text>
+<line x1='495' y1='500' x2='485' y2='500' stroke='#111' stroke-width='1.6'/>
+<line x1='485' y1='489' x2='485' y2='511' stroke='#111' stroke-width='2'/>
+<line x1='481' y1='493' x2='481' y2='507' stroke='#111' stroke-width='2'/>
+<line x1='477' y1='497' x2='477' y2='503' stroke='#111' stroke-width='2'/>
+<line x1='765' y1='500' x2='765' y2='486' stroke='#d62728' stroke-width='2'/>
+<line x1='755' y1='486' x2='775' y2='486' stroke='#d62728' stroke-width='2.4'/>
+<text x='765' y='480' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='bold' fill='#d62728'>+3,3V</text>
+<line x1='770' y1='660' x2='770' y2='646' stroke='#d62728' stroke-width='2'/>
+<line x1='760' y1='646' x2='780' y2='646' stroke='#d62728' stroke-width='2.4'/>
+<text x='770' y='640' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='bold' fill='#d62728'>+3,3V</text>
+<text x='1108.0' y='350' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='middle' font-weight='bold' fill='#111'>ST7735 TFT 1,8"</text>
+<rect x='1060' y='360' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='380.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>GND</text>
+<rect x='1156' y='360' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='380.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>1</text>
+<rect x='1060' y='390' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='410.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>VCC</text>
+<rect x='1156' y='390' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='410.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>2</text>
+<rect x='1060' y='420' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='440.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'></text>
+<rect x='1156' y='420' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='440.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>3</text>
+<rect x='1060' y='450' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='470.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>–</text>
+<rect x='1156' y='450' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='470.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>4</text>
+<rect x='1060' y='480' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='500.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>–</text>
+<rect x='1156' y='480' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='500.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>5</text>
+<rect x='1060' y='510' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='530.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>Reset</text>
+<rect x='1156' y='510' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='530.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>6</text>
+<text x='1198' y='530.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1f5fbf'>GPIO12</text>
+<rect x='1060' y='540' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='560.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>A0</text>
+<rect x='1156' y='540' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='560.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>7</text>
+<text x='1198' y='560.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1f5fbf'>GPIO2</text>
+<rect x='1060' y='570' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='590.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>SDA</text>
+<rect x='1156' y='570' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='590.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>8</text>
+<text x='1198' y='590.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1f5fbf'>GPIO13</text>
+<rect x='1060' y='600' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='620.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>SCK</text>
+<rect x='1156' y='600' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='620.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>9</text>
+<text x='1198' y='620.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1f5fbf'>GPIO14</text>
+<rect x='1060' y='630' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='650.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>CS</text>
+<rect x='1156' y='630' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='650.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>10</text>
+<text x='1198' y='650.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#1f5fbf'>GPIO15</text>
+<rect x='1060' y='660' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='680.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#aaa'>SCK</text>
+<rect x='1156' y='660' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='680.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>11</text>
+<rect x='1060' y='690' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='710.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#aaa'>MISO</text>
+<rect x='1156' y='690' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='710.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>12</text>
+<rect x='1060' y='720' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='740.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#aaa'>MOSI</text>
+<rect x='1156' y='720' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='740.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>13</text>
+<rect x='1060' y='750' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='770.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#aaa'>CS</text>
+<rect x='1156' y='750' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='770.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>14</text>
+<rect x='1060' y='780' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='800.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>LED+</text>
+<rect x='1156' y='780' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='800.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>15</text>
+<rect x='1060' y='810' width='96' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1068' y='830.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>LED–</text>
+<rect x='1156' y='810' width='30' height='30' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='1171' y='830.0' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>16</text>
+<text x='1108' y='858' font-family='Arial, Helvetica, sans-serif' font-size='11' text-anchor='middle' font-weight='normal' fill='#888'>Pins 11–14: SD-Karte (frei)</text>
+<line x1='1042' y1='375' x2='1032' y2='375' stroke='#111' stroke-width='1.6'/>
+<line x1='1032' y1='364' x2='1032' y2='386' stroke='#111' stroke-width='2'/>
+<line x1='1028' y1='368' x2='1028' y2='382' stroke='#111' stroke-width='2'/>
+<line x1='1024' y1='372' x2='1024' y2='378' stroke='#111' stroke-width='2'/>
+<line x1='1042' y1='405' x2='1028' y2='405' stroke='#d62728' stroke-width='2'/>
+<line x1='1028' y1='396' x2='1028' y2='414' stroke='#d62728' stroke-width='2.4'/>
+<text x='1023' y='410' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='end' font-weight='bold' fill='#d62728'>+3,3V</text>
+<line x1='1042' y1='825' x2='1032' y2='825' stroke='#111' stroke-width='1.6'/>
+<line x1='1032' y1='814' x2='1032' y2='836' stroke='#111' stroke-width='2'/>
+<line x1='1028' y1='818' x2='1028' y2='832' stroke='#111' stroke-width='2'/>
+<line x1='1024' y1='822' x2='1024' y2='828' stroke='#111' stroke-width='2'/>
+<rect x='932' y='702' width='16' height='44' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='954' y='729' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#111'>10k</text>
+<line x1='940' y1='760' x2='940' y2='770' stroke='#111' stroke-width='1.6'/>
+<line x1='929' y1='770' x2='951' y2='770' stroke='#111' stroke-width='2'/>
+<line x1='933' y1='774' x2='947' y2='774' stroke='#111' stroke-width='2'/>
+<line x1='937' y1='778' x2='943' y2='778' stroke='#111' stroke-width='2'/>
+<rect x='838' y='684' width='44' height='16' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='860' y='722' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>500k</text>
+<line x1='834' y1='708' x2='884' y2='676' stroke='#111' stroke-width='1.4' marker-end='url(#arr)'/>
+<line x1='900' y1='692' x2='900' y2='678' stroke='#d62728' stroke-width='2'/>
+<line x1='890' y1='678' x2='910' y2='678' stroke='#d62728' stroke-width='2.4'/>
+<text x='900' y='672' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='bold' fill='#d62728'>+3,3V</text>
+<rect x='812' y='714' width='16' height='44' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='834' y='741' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#111'>LDR</text>
+<line x1='786' y1='712' x2='806' y2='724' stroke='#111' stroke-width='1.3' marker-end='url(#arr)'/>
+<line x1='786' y1='726' x2='806' y2='738' stroke='#111' stroke-width='1.3' marker-end='url(#arr)'/>
+<line x1='820' y1='772' x2='820' y2='782' stroke='#111' stroke-width='1.6'/>
+<line x1='809' y1='782' x2='831' y2='782' stroke='#111' stroke-width='2'/>
+<line x1='813' y1='786' x2='827' y2='786' stroke='#111' stroke-width='2'/>
+<line x1='817' y1='790' x2='823' y2='790' stroke='#111' stroke-width='2'/>
+<rect x='532' y='808' width='16' height='44' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='554' y='835' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='start' font-weight='normal' fill='#111'>10k</text>
+<line x1='540' y1='798' x2='540' y2='784' stroke='#d62728' stroke-width='2'/>
+<line x1='530' y1='784' x2='550' y2='784' stroke='#d62728' stroke-width='2.4'/>
+<text x='540' y='778' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='bold' fill='#d62728'>+3,3V</text>
+<rect x='568' y='872' width='44' height='16' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='590' y='867' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#111'>470</text>
+<circle cx='674' cy='880' r='24' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<line x1='648' y1='880' x2='664' y2='880' stroke='#111' stroke-width='1.6'/>
+<line x1='664' y1='866' x2='664' y2='894' stroke='#111' stroke-width='2.6'/>
+<line x1='682' y1='860' x2='666' y2='873' stroke='#111' stroke-width='1.6' marker-end='url(#arr)'/>
+<line x1='682' y1='860' x2='682' y2='846' stroke='#111' stroke-width='1.6'/>
+<line x1='664' y1='887' x2='682' y2='900' stroke='#111' stroke-width='1.6'/>
+<line x1='682' y1='900' x2='682' y2='914' stroke='#111' stroke-width='1.6'/>
+<text x='704' y='885' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>PNP</text>
+<line x1='682' y1='830' x2='682' y2='816' stroke='#d62728' stroke-width='2'/>
+<line x1='672' y1='816' x2='692' y2='816' stroke='#d62728' stroke-width='2.4'/>
+<text x='682' y='810' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='bold' fill='#d62728'>+3,3V</text>
+<text x='880' y='952' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#444'>PWM Hintergrundbeleuchtung</text>
+<text x='90.0' y='690' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='middle' font-weight='bold' fill='#111'>FTDI (Programmierung)</text>
+<rect x='40' y='700' width='100' height='32' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='48' y='721.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>VCC</text>
+<rect x='40' y='732' width='100' height='32' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='48' y='753.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>TxD</text>
+<rect x='40' y='764' width='100' height='32' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='48' y='785.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>RxD</text>
+<rect x='40' y='796' width='100' height='32' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='48' y='817.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>GND</text>
+<rect x='40' y='828' width='100' height='32' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='48' y='849.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>Prog</text>
+<rect x='40' y='860' width='100' height='32' rx='0' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<text x='48' y='881.0' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='normal' fill='#111'>Reset</text>
+<line x1='230' y1='716' x2='230' y2='702' stroke='#d62728' stroke-width='2'/>
+<line x1='220' y1='702' x2='240' y2='702' stroke='#d62728' stroke-width='2.4'/>
+<text x='230' y='696' font-family='Arial, Helvetica, sans-serif' font-size='13' text-anchor='middle' font-weight='bold' fill='#d62728'>+3,3V</text>
+<line x1='200' y1='812' x2='200' y2='822' stroke='#111' stroke-width='1.6'/>
+<line x1='189' y1='822' x2='211' y2='822' stroke='#111' stroke-width='2'/>
+<line x1='193' y1='826' x2='207' y2='826' stroke='#111' stroke-width='2'/>
+<line x1='197' y1='830' x2='203' y2='830' stroke='#111' stroke-width='2'/>
+<text x='720' y='122' font-family='Arial, Helvetica, sans-serif' font-size='14' text-anchor='start' font-weight='bold' fill='#111'>Hinweise</text>
+<text x='720' y='140' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#333'>Gegenüber 1.x: BMP180, LiPo und Lader entfallen;</text>
+<text x='720' y='158' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#333'>GPIO4/5 sind jetzt die LTE-UART (SoftwareSerial, 19200 Bd).</text>
+<text x='720' y='176' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#333'>LTE-Modul direkt an 5 V (Sendespitzen bis ca. 2 A).</text>
+<line x1='720' y1='216' x2='746' y2='216' stroke='#e07b00' stroke-width='3'/>
+<text x='752' y='220' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>5 V</text>
+<line x1='850' y1='216' x2='876' y2='216' stroke='#d62728' stroke-width='3'/>
+<text x='882' y='220' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>3,3 V</text>
+<line x1='980' y1='216' x2='1006' y2='216' stroke='#1a9a3a' stroke-width='3'/>
+<text x='1012' y='220' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>LTE-UART</text>
+<line x1='720' y1='238' x2='746' y2='238' stroke='#1f5fbf' stroke-width='3'/>
+<text x='752' y='242' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>TFT / SPI</text>
+<line x1='850' y1='238' x2='876' y2='238' stroke='#555' stroke-width='3'/>
+<text x='882' y='242' font-family='Arial, Helvetica, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#111'>Programmierung</text>
+</svg>
