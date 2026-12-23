@@ -502,6 +502,40 @@ python -P tools/airportgen/gen_airports.py --check    # nur Bericht
 python -P tools/airportgen/gen_airports.py            # schreibt .h und .md
 ```
 
+### Wenn sich irgendwo auf der Welt die Zeit ändert
+
+Länder ändern Zeitzonen und Sommerzeit per Gesetz, meist Monate im Voraus (z.B. Mexiko 2022, British Columbia 2026). Diese Änderungen erscheinen in der [tz-Datenbank](https://www.iana.org/time-zones) (mehrmals pro Jahr, Ankündigung über die Mailingliste `tz-announce`) und kurz darauf im Python-Paket `tzdata`. Ein Blick ein- bis zweimal im Jahr genügt, z.B. vor den Umstellungen im März und Oktober.
+
+Ablauf (aus dem Repo-Wurzelverzeichnis):
+
+```
+pip install -U tzdata                                    # 1. neue Zeitzonendaten
+python -P tools/airportgen/gen_airports.py --check       # 2. Bericht ansehen
+python -P tools/airportgen/gen_airports.py               # 3. .h und Flughaefen.md schreiben
+git diff ForEx_2_2_1/AirportDatabase.h                   # 4. Änderungen prüfen
+
+cd tests/ForEx_2_2_1                                     # 5. Tests
+python -P gen_dst_expected.py
+g++ -std=c++17 -Wall -Wextra -O1 -o test_dst test_dst.cpp && ./test_dst
+g++ -std=c++17 -Wall -Wextra -O1 -o test_sms test_sms.cpp && ./test_sms
+cd ../..
+                                                         # 6. kompilieren und flashen (siehe Build)
+arduino-cli compile --fqbn "esp8266:esp8266:nodemcuv2:eesz=4M2M,xtal=80" ForEx_2_2_1
+arduino-cli upload  -p COM15 --fqbn "esp8266:esp8266:nodemcuv2:eesz=4M2M,xtal=80" ForEx_2_2_1
+```
+
+Jeder Neustart nach dem Flashen löst einen Kursabruf aus (~7 KB Datenvolumen).
+
+Was der Generator selbst abfängt:
+
+- **Land ändert Offset oder Sommerzeit:** neue Werte werden automatisch übernommen.
+- **Neue Regel passt zu keinem DST-Typ:** der Flughafen fällt weg und steht im Bericht („weggelassen …“).
+- **Das betrifft einen Pflichtcode** (`include` in `manual.toml`): Abbruch mit Fehlermeldung. Dann entscheiden: in `[approximate]` aufnehmen (bestmögliche Annäherung, Fehltage im Kommentar) oder aus `include` streichen.
+
+Was er **nicht** abfängt: Ändert sich eine der vier Grundregeln selbst (z.B. die EU schafft die Zeitumstellung ab, die USA führen permanente Sommerzeit ein), muss `DstRules.h` von Hand angepasst werden. Der Sommerzeittest meldet das nach Schritt 5 zuverlässig, weil die neuen Sollwerte nicht mehr zur Firmware passen.
+
+`--refresh` lädt zusätzlich die Flughafendaten (OurAirports, OpenFlights) neu. Das ist nur nötig, um die Auswahl der Flughäfen aufzufrischen, nicht für Zeitzonenänderungen.
+
 ---
 
 ## Ressourcen (Build mit identischer Toolchain)
