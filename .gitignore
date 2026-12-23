@@ -162,3 +162,7 @@ $RECYCLE.BIN/
 
 # Flash-Backups (lokal, nicht versionieren)
 _backup/
+
+# Rohdaten des Flughafen-Generators (werden bei Bedarf geladen)
+tools/airportgen/.cache/
+__pycache__/

@@ -1,0 +1,276 @@
+# Handgepflegte Vorgaben für gen_airports.py
+# Alles, was sich nicht aus den Rohdaten ableiten lässt, steht hier.
+
+[select]
+# Anzahl Flughäfen (Rangfolge nach Anzahl Linienverbindungen).
+# Pflichtcodes zählen mit.
+count = 450
+
+# Erstes geprüftes Jahr (zehn Jahre ab hier). Zonen, die ihre Regeln
+# vorher geändert haben (z.B. Vancouver 2026), werden nach dem neuen
+# Stand eingeordnet.
+first_year = 2027
+
+# Diese Codes sind immer dabei, auch wenn sie nicht unter die ersten
+# `count` fallen (= Stand ForEx_2_2 vor dem Generator, damit bestehende
+# SMS-Belegungen gültig bleiben).
+include = [
+  "ZRH","GVA","LHR","CDG","FRA","AMS","MAD","BCN","FCO","MXP","VIE","CPH",
+  "OSL","ARN","HEL","IST","ATH","PRG","WAW",
+  "DXB","DOH","AUH","CAI","TLV","RUH","JED",
+  "SIN","HKG","BKK","ICN","NRT","HND","PEK","PVG","DEL","BOM","BLR","KUL",
+  "CGK","MNL","TPE",
+  "SYD","MEL","BNE","PER","AKL","CHC","ADL",
+  "JFK","EWR","LGA","IAD","DCA","BOS","ORD","DFW","IAH","DEN","LAX","SFO",
+  "SEA","PDX","LAS","PHX","MIA","ATL","YYZ","YVR","YUL","MEX",
+  "GRU","GIG","EZE","SCL","LIM","BOG",
+  "JNB","CPT","NBO","ADD","LOS","ALG","TUN","CMN",
+  # neu: nach 2014 eröffnet bzw. Verkehr eingestellt, Routenzahl fehlt
+  "BER","KBP",
+]
+
+# Nie aufnehmen.
+exclude = []
+
+[approximate]
+# Zeitzonen, deren Sommerzeit zu keinem der Typen 0–4 passt, werden
+# normalerweise weggelassen. Die hier genannten Codes kommen trotzdem
+# rein, mit der bestmöglichen Annäherung (Fehltage stehen im Kommentar).
+codes = ["TLV", "SCL", "CMN", "CAI"]
+
+[aliases]
+# Städtenamen für das Diktat "<Stadt> auf <Position>".
+# Schlüssel wie in der Firmware normalisiert (klein, ohne Akzente,
+# Bindestrich = Leerzeichen). Diese Einträge haben Vorrang vor den
+# automatisch aus den Rohdaten erzeugten Namen und entscheiden bei
+# Städten mit mehreren Flughäfen.
+# Europa
+"zurich" = "ZRH"
+"zuerich" = "ZRH"
+"genf" = "GVA"
+"geneva" = "GVA"
+"geneve" = "GVA"
+"london" = "LHR"
+"paris" = "CDG"
+"frankfurt" = "FRA"
+"amsterdam" = "AMS"
+"madrid" = "MAD"
+"barcelona" = "BCN"
+"rom" = "FCO"
+"rome" = "FCO"
+"roma" = "FCO"
+"mailand" = "MXP"
+"milan" = "MXP"
+"milano" = "MXP"
+"wien" = "VIE"
+"vienna" = "VIE"
+"kopenhagen" = "CPH"
+"copenhagen" = "CPH"
+"oslo" = "OSL"
+"stockholm" = "ARN"
+"helsinki" = "HEL"
+"istanbul" = "IST"
+"athen" = "ATH"
+"athens" = "ATH"
+"prag" = "PRG"
+"prague" = "PRG"
+"warschau" = "WAW"
+"warsaw" = "WAW"
+"munchen" = "MUC"
+"muenchen" = "MUC"
+"munich" = "MUC"
+"koln" = "CGN"
+"koeln" = "CGN"
+"cologne" = "CGN"
+"dusseldorf" = "DUS"
+"duesseldorf" = "DUS"
+"berlin" = "BER"
+"hamburg" = "HAM"
+"stuttgart" = "STR"
+"basel" = "BSL"
+"brussel" = "BRU"
+"bruessel" = "BRU"
+"brussels" = "BRU"
+"lissabon" = "LIS"
+"lisbon" = "LIS"
+"lisboa" = "LIS"
+"nizza" = "NCE"
+"nice" = "NCE"
+"venedig" = "VCE"
+"venice" = "VCE"
+"venezia" = "VCE"
+"neapel" = "NAP"
+"naples" = "NAP"
+"napoli" = "NAP"
+"florenz" = "FLR"
+"florence" = "FLR"
+"firenze" = "FLR"
+"moskau" = "SVO"
+"moscow" = "SVO"
+"sankt petersburg" = "LED"
+"st petersburg" = "LED"
+"saint petersburg" = "LED"
+"krakau" = "KRK"
+"danzig" = "GDN"
+"breslau" = "WRO"
+"bukarest" = "OTP"
+"bucharest" = "OTP"
+"belgrad" = "BEG"
+"belgrade" = "BEG"
+"kiew" = "KBP"
+"kyiv" = "KBP"
+"kiev" = "KBP"
+"dublin" = "DUB"
+"reykjavik" = "KEF"
+# Naher Osten
+"dubai" = "DXB"
+"doha" = "DOH"
+"abu dhabi" = "AUH"
+"kairo" = "CAI"
+"cairo" = "CAI"
+"tel aviv" = "TLV"
+"riad" = "RUH"
+"riyadh" = "RUH"
+"jeddah" = "JED"
+"dschidda" = "JED"
+"teheran" = "IKA"
+"tehran" = "IKA"
+# Asien-Pazifik
+"singapur" = "SIN"
+"singapore" = "SIN"
+"hongkong" = "HKG"
+"hong kong" = "HKG"
+"bangkok" = "BKK"
+"seoul" = "ICN"
+"tokio" = "HND"
+"tokyo" = "HND"
+"osaka" = "KIX"
+"peking" = "PEK"
+"beijing" = "PEK"
+"shanghai" = "PVG"
+"delhi" = "DEL"
+"new delhi" = "DEL"
+"neu delhi" = "DEL"
+"mumbai" = "BOM"
+"bombay" = "BOM"
+"bangalore" = "BLR"
+"bengaluru" = "BLR"
+"kuala lumpur" = "KUL"
+"jakarta" = "CGK"
+"manila" = "MNL"
+"taipeh" = "TPE"
+"taipei" = "TPE"
+"kalkutta" = "CCU"
+"calcutta" = "CCU"
+# Australien & Neuseeland
+"sydney" = "SYD"
+"melbourne" = "MEL"
+"brisbane" = "BNE"
+"perth" = "PER"
+"auckland" = "AKL"
+"christchurch" = "CHC"
+"adelaide" = "ADL"
+# Nord- & Mittelamerika
+"new york" = "JFK"
+"new york city" = "JFK"
+"newark" = "EWR"
+"washington" = "IAD"
+"washington dc" = "IAD"
+"boston" = "BOS"
+"chicago" = "ORD"
+"dallas" = "DFW"
+"fort worth" = "DFW"
+"houston" = "IAH"
+"denver" = "DEN"
+"los angeles" = "LAX"
+"san francisco" = "SFO"
+"seattle" = "SEA"
+"portland" = "PDX"
+"las vegas" = "LAS"
+"phoenix" = "PHX"
+"miami" = "MIA"
+"atlanta" = "ATL"
+"toronto" = "YYZ"
+"vancouver" = "YVR"
+"montreal" = "YUL"
+"mexiko stadt" = "MEX"
+"mexico city" = "MEX"
+"mexiko" = "MEX"
+"mexico" = "MEX"
+# Südamerika
+"sao paulo" = "GRU"
+"san paulo" = "GRU"
+"san paolo" = "GRU"
+"sao paolo" = "GRU"
+"rio de janeiro" = "GIG"
+"rio" = "GIG"
+"buenos aires" = "EZE"
+"santiago" = "SCL"
+"santiago de chile" = "SCL"
+"lima" = "LIM"
+"bogota" = "BOG"
+# Afrika
+"johannesburg" = "JNB"
+"kapstadt" = "CPT"
+"cape town" = "CPT"
+"nairobi" = "NBO"
+"addis abeba" = "ADD"
+"addis ababa" = "ADD"
+"lagos" = "LOS"
+"algier" = "ALG"
+"algiers" = "ALG"
+"tunis" = "TUN"
+"casablanca" = "CMN"
+
+# Stadt statt Vorort (OurAirports nennt oft die Standortgemeinde)
+# sowie weitere deutsche Namen
+"zagreb" = "ZAG"
+"ljubljana" = "LJU"
+"laibach" = "LJU"
+"tirana" = "TIA"
+"islamabad" = "ISB"
+"panama" = "PTY"
+"panama city" = "PTY"
+"panama stadt" = "PTY"
+"luxemburg" = "LUX"
+"mallorca" = "PMI"
+"palma" = "PMI"
+"teneriffa" = "TFS"
+"nurnberg" = "NUE"
+"nuernberg" = "NUE"
+"leipzig" = "LEJ"
+"sevilla" = "SVQ"
+"lyon" = "LYS"
+"marseille" = "MRS"
+"lille" = "LIL"
+"turin" = "TRN"
+"torino" = "TRN"
+"verona" = "VRN"
+"bergamo" = "BGY"
+"malta" = "MLA"
+"korfu" = "CFU"
+"kreta" = "HER"
+"rhodos" = "RHO"
+"kos" = "KGS"
+"izmir" = "ADB"
+"gotenburg" = "GOT"
+"goeteborg" = "GOT"
+"tiflis" = "TBS"
+"eriwan" = "EVN"
+"taschkent" = "TAS"
+"kuwait" = "KWI"
+"maskat" = "MCT"
+"bali" = "DPS"
+"denpasar" = "DPS"
+"ho chi minh" = "SGN"
+"saigon" = "SGN"
+"nagoya" = "NGO"
+"sendai" = "SDJ"
+"okinawa" = "OKA"
+"maui" = "OGG"
+"caracas" = "CCS"
+
+[no_alias]
+# Automatisch erzeugte Namen, die nicht ins Verzeichnis sollen
+# (z.B. weil sie mit Befehlswörtern verwechselt werden könnten).
+keys = ["tz", "reset", "auf"]
