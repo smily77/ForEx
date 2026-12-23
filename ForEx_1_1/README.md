@@ -1,6 +1,10 @@
-# ForEx_1_1 - Optimierte Version
+# ForEx 1.1 – überarbeitete WLAN-Version
 
-Vereinfachte Version des Desktop Widget Programms für ESP8266 mit ST7735 Display.
+Komplett überarbeitete Fassung von [ForEx 1.0](../ForEx_1_0_Code) für
+ESP8266 und ST7735-Display, entstanden nach der Abschaltung des UMTS-Netzes.
+Zeitzonen und Sommerzeitregeln stecken jetzt in einer lokalen
+Flughafen-Datenbank statt in Online-Diensten; die Weboberfläche ist entfallen.
+Nachfolger ist [ForEx 2.1](../ForEx_2_1) mit LTE-Modul statt WLAN.
 
 ## Features
 
@@ -37,7 +41,7 @@ const char* AIRPORT_CODES[7] = {
 
 ### Unterstützte Airport-Codes
 
-Die Airport-Datenbank (`AirportDatabase.h`) enthält über 100 wichtige Flughäfen weltweit:
+Die Airport-Datenbank (`AirportDatabase.h`) enthält 86 Flughäfen:
 
 #### Europa
 ZRH, GVA, LHR, CDG, FRA, AMS, MAD, BCN, FCO, MXP, VIE, CPH, OSL, ARN, HEL, IST, ATH, PRG, WAW
@@ -73,9 +77,14 @@ String fxSym[4] = {"CHF", "USD", "EUR", "GBP"};
 
 ## Hardware
 
-- **ESP8266** (getestet mit NodeMCU, WeMos D1 Mini)
-- **ST7735 TFT Display** (160x128 Pixel)
-- **BMP180** Drucksensor (optional)
+- **ESP8266** (ESP-12)
+- **ST7735 TFT Display** (160 × 128 Pixel)
+- **LDR** an A0 für die Helligkeit, PNP-Transistor für die Hintergrundbeleuchtung
+- **BMP180** an I²C (SDA GPIO 4, SCL GPIO 5): wird initialisiert, die
+  Messwerte werden aber nicht angezeigt
+- Stromversorgung wie 1.0 mit LiPo, Lader und DC/DC-Wandler
+
+Schaltplan: [Cirquit/Forex_cirquit.pdf](../Cirquit/Forex_cirquit.pdf)
 
 ### Pin-Belegung
 
@@ -83,7 +92,10 @@ String fxSym[4] = {"CHF", "USD", "EUR", "GBP"};
 TFT_CS  = GPIO 15
 TFT_DC  = GPIO 2
 TFT_RST = GPIO 12
-LED     = GPIO 0 (für Helligkeitssteuerung)
+SPI     = GPIO 13 (MOSI), GPIO 14 (CLK)
+LED     = GPIO 0 (PWM Hintergrundbeleuchtung)
+I2C     = GPIO 4 (SDA), GPIO 5 (SCL) – BMP180
+A0      = Helligkeit (LDR)
 ```
 
 ## Installation
@@ -99,6 +111,9 @@ const char* ssid2 = "AlternativesWiFi";  // Optional
 const char* password2 = "AlternativesPasswort";  // Optional
 ```
 
+   `DEBUG true` (Standard) verbindet zuerst mit `ssid1`, `DEBUG false`
+   mit `ssid2`; scheitert die Verbindung, wird gewechselt. Mit `DEBUG`
+   laufen Ausgaben über die serielle Schnittstelle mit 9600 Baud.
 3. Wähle die Airport-Codes wie oben beschrieben
 4. Kompiliere und lade das Programm auf den ESP8266 hoch
 
@@ -110,7 +125,8 @@ Folgende Bibliotheken werden benötigt:
 - `ESP8266WiFi` (im ESP8266 Board Package enthalten)
 - `Adafruit_GFX` by Adafruit
 - `Adafruit_ST7735` by Adafruit
-- `SFE_BMP180` by Sparkfun (wenn Drucksensor verwendet wird)
+- `SFE_BMP180` by Sparkfun
+- `Streaming`
 
 ## Wie es funktioniert
 
@@ -118,13 +134,14 @@ Folgende Bibliotheken werden benötigt:
 1. Verbindung mit WiFi
 2. Laden der Timezone-Daten aus der Airport-Datenbank
 3. NTP-Zeit synchronisieren
-4. Wechselkurse von frankfurter.app API laden
+4. Wechselkurse von api.frankfurter.app laden (HTTPS, Basis EUR)
 5. Display aktualisieren
 
 ### Im Betrieb
 - Display wird jede Minute aktualisiert
 - Um Mitternacht (00:00): Automatische Aktualisierung von NTP-Zeit und Wechselkursen
-- Watchdog-Timer schützt vor Hängern
+- Helligkeit: A0-Wert direkt als PWM-Wert auf GPIO 0 (max. 1010)
+- Watchdog: 60 s ohne Durchlauf der Hauptschleife → Neustart
 
 ### DST-Berechnung
 Das Programm berechnet Daylight Saving Time automatisch basierend auf den regionalen Regeln:
@@ -134,6 +151,11 @@ Das Programm berechnet Daylight Saving Time automatisch basierend auf den region
 - **Australien**: Erster Sonntag Oktober bis erster Sonntag April
 - **Neuseeland**: Letzter Sonntag September bis erster Sonntag April
 - Viele Länder haben **kein DST** (z.B. Dubai, Singapore, Bangalore)
+
+> **Bekannter Fehler, behoben in [ForEx 2.2.1](../ForEx_2_2_1):** Die
+> Umsetzung dieser Regeln beginnt die US-Sommerzeit eine Woche zu spät, die
+> australische immer am 1. Oktober und die neuseeländische 3–4 Tage zu spät;
+> für US/AU/NZ gilt ausserdem der UTC-Kalendertag statt der Ortszeit.
 
 ## Fehlerbehebung
 
@@ -161,7 +183,7 @@ Beispiel für Berlin (UTC+1/+2, EU DST):
 {"TXL", 3600, 7200, 1},  // Berlin Tegel
 ```
 
-## Optimierungen gegenüber Original
+## Änderungen gegenüber 1.0
 
 1. **Keine Wetter-API mehr** für Timezone-Daten
 2. **Keine TimezoneDB-API** mehr nötig
@@ -173,8 +195,4 @@ Beispiel für Berlin (UTC+1/+2, EU DST):
 
 ## Lizenz
 
-Basierend auf dem Original Desktop_Widget_II Projekt.
-
-## Support
-
-Bei Fragen oder Problemen siehe die Kommentare im Code oder öffne ein Issue.
+CC BY-SA 3.0, siehe [Haupt-README](../README.md#license).
