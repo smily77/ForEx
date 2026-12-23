@@ -8,10 +8,13 @@ ESP8266-basiertes Tischgerät mit ST7735-TFT-Display. Zeigt die lokale Uhrzeit (
 
 | Bauteil | Modell | Bemerkung |
 |---------|--------|-----------|
-| Mikrocontroller | ESP8266 (NodeMCU / WeMos D1 Mini) | 3.3 V, 80 MHz |
+| Mikrocontroller | ESP8266 (ESP-12) | 3.3 V, 80 MHz |
 | Display | ST7735 TFT 160 × 128 px | SPI |
 | LTE-Modul | BK-7670 (AND Global) | UART, 19 200 Baud |
-| Helligkeitssteuerung | Potentiometer oder LDR | an A0 |
+| Helligkeitssteuerung | LDR + 500k-Trimmer, PNP-Transistor | Messung an A0, PWM an GPIO 0 |
+| Stromversorgung | 5 V USB/Netzteil, DC/DC 5 V → 3,3 V | LTE-Modul direkt an 5 V |
+
+Schaltplan: [Cirquit/Forex_2_cirquit.pdf](../Cirquit/Forex_2_cirquit.pdf).
 
 ---
 
@@ -27,9 +30,9 @@ ESP8266-basiertes Tischgerät mit ST7735-TFT-Display. Zeigt die lokale Uhrzeit (
 | 13 | Ausgang | SPI MOSI | ST7735 |
 | 14 | Ausgang | SPI CLK | ST7735 |
 | 15 | Ausgang | TFT Chip-Select | ST7735 CS |
-| A0 | Eingang | Analog – Helligkeit | Poti / LDR |
+| A0 | Eingang | Analog – Helligkeit | LDR / 500k-Trimmer |
 
-> **Spannungsebene:** ESP8266 arbeitet mit 3.3 V. Prüfen, ob der BK-7670 ebenfalls 3.3 V-UART-Logik verwendet; andernfalls Level-Shifter einsetzen.
+> **UART-Verbindung:** GPIO 4/5 sind direkt mit TXD/RXD des BK-7670 verbunden, ohne Pegelwandler – das funktioniert im Gerät. Das Modul selbst hängt an 5 V, weil es beim Senden Stromspitzen bis etwa 2 A zieht.
 
 ---
 
@@ -41,7 +44,7 @@ ForEx_2_1/
 ├── X_InternetInfo.ino    Wechselkurse via LTE (AT+HTTPINIT / HTTPACTION)
 ├── x_subroutines.ino     AT-Kommunikation, LTE-Init, GSM-Zeit, DST-Berechnungen
 ├── x_printsubs.ino       Display-Funktionen (clearTFTScreen, displayMainScreen)
-├── AirportDatabase.h     Zeitzonendatenbank (~40 Flughäfen, im PROGMEM)
+├── AirportDatabase.h     Zeitzonendatenbank (86 Flughäfen, im PROGMEM)
 ├── schema.md             Schaltungsschema als Mermaid-Diagramme
 └── README.md             Diese Datei
 ```
@@ -97,16 +100,21 @@ Index 0 ist immer die Heimatzone (ZRH). Die übrigen sechs können frei aus `Air
 1. TFT initialisieren
 2. BK-7670 initialisieren (AT, APN, PDP-Kontext)
 3. Zeitzonen aus AirportDatabase.h laden (kein Datenvolumen)
-4. Zeit vom GSM-Netz (NITZ / AT+CCLK?) → kein Datenvolumen
-5. Wechselkurse per HTTP/LTE abrufen
+4. Startzeit aus der Moduluhr (AT+CCLK?, bei der Netzanmeldung per NITZ gestellt)
+5. Wechselkurse per HTTPS/LTE abrufen (bis 3 Versuche) und dabei
+   die Uhr nach dem HTTP-Date-Header genau stellen
 6. Display rendern, Watchdog starten
 ```
 
 ### Hauptschleife
 
 - Jede Minute: Display neu rendern + Statuszeile auf den seriellen Port
-- Alle 6 Stunden (zur vollen Stunde): Zeit re-synchronisieren (kostenlos)
-- Täglich um **17:00 Uhr**: neue Kurse laden
+- Jede Minute: Sommer-/Winterzeitwechsel der Heimatzone prüfen
+- Alle 6 Stunden (zur vollen Stunde): Moduluhr protokollieren; übernommen
+  wird sie nur, wenn die letzte HTTP-Zeit älter als 26 h ist
+- Täglich um **17:00 Uhr**: neue Kurse laden und Uhr stellen
+  (Retry nach 30 s, danach LTE-Reinit und letzter Versuch)
+- Ohne gültige Kurse: alle 15 min nachholen, höchstens 8 Versuche pro Tag
 - A0-Analogwert → PWM-Helligkeit, alle 200 ms, unabhängig von `DEBUG`
 - Unaufgeforderte Meldungen (URCs) des LTE-Moduls abholen und verwerfen
 - Watchdog: 180 s ohne Minutenwechsel → `ESP.restart()`
@@ -137,6 +145,7 @@ AT+HTTPINIT          → HTTP-Stack starten
 AT+HTTPPARA="URL",…  → URL setzen (mit RX-ISR-Pause beim TX)
 AT+HTTPACTION=0      → GET-Request senden
   warten auf: +HTTPACTION: 0,200,chunk
+AT+HTTPHEAD          → Antwort-Header lokal lesen (Date: → Uhr stellen)
 AT+HTTPREAD=0,<max>  → Body lesen (in 1024-Byte-Blöcken)
 AT+HTTPTERM          → Session beenden
 ```
@@ -152,15 +161,26 @@ AT+HTTPTERM          → Session beenden
 >    Nutzdaten. Diese Marker müssen vor dem Parsen entfernt werden
 >    (`stripHttpReadMarkers()`), sonst zerreissen sie Zahlenwerte.
 
-### Zeitabfrage (kostenfrei)
+### Uhrzeit (ohne zusätzliches Datenvolumen)
 
-```
-AT+CTZU=1    → NITZ aktivieren (Modul übernimmt Netzzeit automatisch)
-AT+CCLK?     → Lokalzeit + Zeitzone vom Operator lesen
-```
+1. **HTTP-Date-Header (Hauptquelle):** Bei jedem Kursabruf liest
+   `AT+HTTPHEAD` die Kopfzeilen der Antwort lokal aus dem Modul. Die Zeile
+   `Date: Mon, 21 Dec 2026 14:31:50 GMT` stellt die ESP-Uhr; die seit dem
+   Eintreffen der Antwort vergangene Zeit wird aufgeschlagen. Zusätzlich
+   wird die Moduluhr nachgestellt.
+2. **Moduluhr (Start und Notbehelf):**
 
-Format: `+CCLK: "YY/MM/DD,HH:MM:SS±ZZ"` (ZZ = Viertelstunden).
-Die Zeit wird von Operator-Lokalzeit → UTC → Zürich-Lokalzeit umgerechnet.
+   ```
+   AT+CTZU=1    → NITZ aktivieren
+   AT+CCLK?     → Modulzeit lesen: "YY/MM/DD,HH:MM:SS±ZZ" (ZZ = Viertelstunden)
+   ```
+
+   NITZ stellt diese Uhr nur bei der Netzanmeldung, danach läuft sie frei
+   und driftet. Sie liefert deshalb nur die Startzeit und wird alle 6 h
+   nur übernommen, wenn seit 26 h keine HTTP-Zeit mehr kam.
+
+Intern läuft alles in UTC; Zürcher Lokalzeit und Sommer-/Winterzeit werden
+daraus berechnet und jede Minute geprüft.
 
 ---
 
@@ -168,11 +188,13 @@ Die Zeit wird von Operator-Lokalzeit → UTC → Zürich-Lokalzeit umgerechnet.
 
 | Vorgang | Methode | Volumen |
 |---------|---------|:-------:|
-| Zeitabfrage | AT+CCLK? (NITZ/GSM) | **0 Byte** |
-| Wechselkurse | HTTP GET exchangerate-api.com | ~2 500 Byte |
-| **Gesamt pro Tag** | | **~2 500 Byte** |
+| Wechselkurse | HTTPS GET exchangerate-api.com (inkl. TLS) | ~7 KB |
+| Uhr stellen | HTTP-Date-Header derselben Antwort | **0 Byte** zusätzlich |
+| Startzeit / Notbehelf | Moduluhr AT+CCLK? (NITZ) | **0 Byte** |
+| **Normalbetrieb** | ein Abruf täglich um 17:00 | **~7 KB/Tag, ~210 KB/Monat** |
 
-Ideal für PrePaid-SIM mit minimem Datenvolumen.
+Jeder Neustart löst einen zusätzlichen Abruf aus; Nachholversuche sind auf
+8 pro Tag begrenzt. Damit reicht eine Prepaid-SIM mit wenigen MB im Monat.
 
 ---
 
@@ -296,7 +318,7 @@ nicht bis 17:00 Uhr warten. **Beide vor dem Produktivbetrieb wieder auf
 
 ---
 
-## Behobene Fehler (Stand 2026-08-23)
+## Behobene Fehler (Stand 2026-12-21)
 
 Diese Punkte verursachten das Verhalten «läuft mal, läuft mal nicht,
 stürzt manchmal ab»:
@@ -317,3 +339,10 @@ stürzt manchmal ab»:
 | Kursabruf scheiterte nach echtem Kaltstart | `AT+CGACT` quittiert sofort mit `OK`, die Datenverbindung ist aber noch nicht nutzbar – `AT+HTTPINIT` antwortet dann mit `ERROR`. Beim Warmstart nie sichtbar, weil das Modul die Verbindung hält | wartet jetzt über `AT+CGPADDR=1` auf eine echte IP (bis 20 s) |
 | Display hätte bis 17:00 Uhr `0.0000` gezeigt | Der Startabruf hatte nur einen einzigen Retry; danach war der nächste Versuch erst am Folgetag | 3 Startversuche mit wachsendem Abstand, danach Nachholversuch alle 15 Min (max. 8), bis einer gelingt |
 | Risiko SIM-Sperre | Bei abgelehnter PIN startete das Gerät neu und sendete die PIN erneut – nach drei Versuchen ist die SIM PUK-gesperrt | `haltWithMessage()`: bei abgelehnter PIN oder `SIM PUK` hält das Gerät dauerhaft an |
+| Uhr ging mit der Zeit nach | Die ESP-Uhr wurde alle 6 h auf die Moduluhr gesetzt; NITZ stellt diese aber nur bei der Netzanmeldung, danach driftet sie | Uhr wird beim Kursabruf nach dem HTTP-Date-Header gestellt, Moduluhr nur noch als Notbehelf |
+
+> **Bekannter Fehler, behoben in [ForEx 2.2.1](../ForEx_2_2_1):** Die aus 1.1
+> übernommene Sommerzeitberechnung beginnt die US-Sommerzeit eine Woche zu
+> spät, die australische immer am 1. Oktober und die neuseeländische 3–4
+> Tage zu spät; für US/AU/NZ gilt ausserdem der UTC-Kalendertag statt der
+> Ortszeit.
